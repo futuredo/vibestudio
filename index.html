@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VibeStudio - The Vibe Coding Companion</title>
+  <link rel="stylesheet" href="style.css">
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.location.protocol === 'file:') {
+        const banner = document.createElement('div');
+        banner.id = 'protocol-warning';
+        banner.style.cssText = `
+          position: fixed;
+          top: 0;
+          left: 0;
+          right: 0;
+          z-index: 10000;
+          background: rgba(20, 10, 12, 0.95);
+          border-bottom: 2px solid #ff4a5a;
+          box-shadow: 0 4px 30px rgba(255, 74, 90, 0.25);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+          padding: 16px 24px;
+          color: #fecaca;
+          font-family: system-ui, -apple-system, sans-serif;
+          font-size: 14px;
+          line-height: 1.6;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+        `;
+        banner.innerHTML = `
+          <div style="display: flex; align-items: flex-start; gap: 12px;">
+            <span style="font-size: 20px; line-height: 1;">⚠️</span>
+            <div>
+              <strong style="color: #ffa1b2; display: block; margin-bottom: 4px;">Local File Protocol Detected (CORS Limitation) / 检测到本地文件协议限制 (CORS 限制)</strong>
+              <span>
+                Modern browsers block ES6 Modules when opened directly via the <code>file://</code> protocol. To enable all interactive features and clicks, please start the local Python server:
+                <br>
+                <code style="background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,74,90,0.3); font-family: monospace; color: #fff; margin: 4px 0; display: inline-block;">python3 server.py</code>
+                then open <a href="http://localhost:8080" style="color: #60a5fa; text-decoration: underline; font-weight: bold;">http://localhost:8080</a> in your browser.
+              </span>
+              <hr style="border: 0; border-top: 1px solid rgba(255,74,90,0.2); margin: 8px 0;">
+              <span>
+                现代浏览器在直接双击打开本地 HTML 文件 (<code>file://</code> 协议) 时会出于安全规则拦截 ES6 模块加载。请通过本地服务运行以恢复交互：
+                <br>
+                在当前项目目录下执行终端命令：<code style="background: rgba(0,0,0,0.4); padding: 2px 6px; border-radius: 4px; border: 1px solid rgba(255,74,90,0.3); font-family: monospace; color: #fff; margin: 4px 0; display: inline-block;">python3 server.py</code>
+                然后在浏览器中访问 <a href="http://localhost:8080" style="color: #60a5fa; text-decoration: underline; font-weight: bold;">http://localhost:8080</a>。
+              </span>
+            </div>
+          </div>
+          <button onclick="document.getElementById('protocol-warning').remove(); document.body.style.paddingTop = '0';" style="background: transparent; border: 1px solid rgba(255,255,255,0.2); color: #fff; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px; align-self: flex-start; white-space: nowrap; transition: all 0.2s;">
+            Dismiss / 关闭
+          </button>
+        `;
+        document.body.insertBefore(banner, document.body.firstChild);
+        
+        // Adjust body margin to prevent covering the app shell
+        document.body.style.paddingTop = banner.offsetHeight + 'px';
+      }
+    });
+  </script>
+</head>
+<body>
+  <div id="crt-overlay" class="enabled"></div>
+  
+  <div id="app-container">
+    <div class="bg-grid-overlay"></div>
+    <canvas id="ambient-plexus-canvas"></canvas>
+    <div id="cyber-cursor-glow"></div>
+    <div class="bg-glow-blob blob-1"></div>
+    <div class="bg-glow-blob blob-2"></div>
+    <div class="bg-glow-blob blob-3"></div>
+    
+    <!-- --- SIDEBAR --- -->
+    <aside class="sidebar">
+      <div class="logo-container">
+        <div class="logo-icon">V</div>
+        <div class="logo-text">
+          <h1>VibeStudio</h1>
+          <span data-i18n="logo_subtitle">AI COMPANION</span>
+        </div>
+      </div>
+      
+      <nav class="nav-links" style="position: relative;">
+        <div id="nav-indicator" class="nav-active-indicator"></div>
+        <div class="nav-link active" data-view="wizard">
+          <!-- Wizard Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/><path d="m5 3 1 2.5L8.5 6 6 7 5 9.5 4 7 1.5 6 4 5.5Z"/><path d="m19 17 1 2.5 2.5.5-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1Z"/></svg>
+          <span data-i18n="nav_wizard">Prompt Wizard</span>
+        </div>
+        
+        <div class="nav-link" data-view="architect">
+          <!-- Architect Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="9" y1="3" x2="9" y2="21"/><line x1="15" y1="3" x2="15" y2="21"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="3" y1="15" x2="21" y2="15"/></svg>
+          <span data-i18n="nav_architect">Architecture Tree</span>
+        </div>
+        
+        <div class="nav-link" data-view="sandbox">
+          <!-- Sandbox Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          <span data-i18n="nav_sandbox">UI Sandbox</span>
+        </div>
+        
+        <div class="nav-link" data-view="radar">
+          <!-- Radar Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/><path d="M2 12h20"/></svg>
+          <span data-i18n="nav_radar">Vibe Radar Feed</span>
+        </div>
+
+        <div class="nav-link" data-view="coach">
+          <!-- Coach Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          <span data-i18n="nav_coach">AI Vibe Coach</span>
+        </div>
+        
+        <div class="nav-link" data-view="settings">
+          <!-- Settings Icon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <span data-i18n="nav_settings">Settings</span>
+        </div>
+      </nav>
+      
+      <!-- Control Panel (Sound & Language Switch) -->
+      <div class="sidebar-ctrls" style="margin-top: auto; padding: 10px 0; display: flex; gap: 8px; width: 100%;">
+        <button id="sound-toggle-btn" class="btn btn-sm" style="flex: 1; padding: 6px 10px; font-size: 11px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.02); border-radius: var(--radius-sm); color: var(--text-secondary); cursor: pointer; transition: var(--transition-smooth);">
+          <span class="sound-equalizer" id="sound-equalizer">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+          </span>
+          <span id="sound-btn-text">SOUND: ON</span>
+        </button>
+        <button id="lang-switch-btn" class="btn btn-sm" style="flex: 1; padding: 6px 10px; font-size: 11px; display: flex; align-items: center; justify-content: center; gap: 6px; border: 1px solid var(--border-color); background: rgba(255,255,255,0.02); border-radius: var(--radius-sm); color: var(--text-secondary); cursor: pointer; transition: var(--transition-smooth);">
+          <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          <span id="lang-btn-text">中文</span>
+        </button>
+      </div>
+      
+      <div class="sidebar-footer" style="padding-top: 10px; width: 100%;">
+        <div class="user-badge" style="width: 100%;">
+          <div class="avatar">PM</div>
+          <div class="user-details">
+            <h4 id="user-name-text">Developer</h4>
+            <span id="user-role-text" data-i18n="role_master">Tech Master</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    
+    <!-- --- MAIN CANVAS --- -->
+    <main class="main-canvas">
+      
+      <!-- ================== PROMPT WIZARD VIEW ================== -->
+      <section id="wizard-view" class="view-section active">
+        <div class="view-header">
+          <h2 data-i18n="wiz_title">Prompt Architect Wizard</h2>
+          <p data-i18n="wiz_desc">Design a perfectly formatted initial system prompt for coding agents to prevent early hallucinations.</p>
+        </div>
+        
+        <div class="wizard-layout">
+          <!-- Left: Multi-step inputs -->
+          <div class="card" style="margin-bottom: 24px;">
+            <div class="wizard-steps">
+              <div class="step-indicator active"></div>
+              <div class="step-indicator"></div>
+              <div class="step-indicator"></div>
+              <div class="step-indicator"></div>
+            </div>
+            
+            <form id="wizard-form" onsubmit="event.preventDefault();">
+              <!-- Step 1: Select Template -->
+              <div class="step-content active" data-step="1">
+                <h3 style="margin-bottom: 12px;" data-i18n="wiz_step1_title">Step 1: Choose Starter Template</h3>
+                <p style="color: var(--text-secondary); font-size: 13px; margin-bottom: 20px;" data-i18n="wiz_step1_desc">
+                  Selecting a blueprint configures base stack assumptions, coding limits, and data model skeletons.
+                </p>
+                <div class="template-card-grid">
+                  <div class="template-card selected" data-template="saas">
+                    <h4 data-i18n="wiz_temp_saas_title">Fullstack SaaS MVP</h4>
+                    <p data-i18n="wiz_temp_saas_desc">Auth, dashboards, metrics & database CRUD integrations.</p>
+                  </div>
+                  <div class="template-card" data-template="extension">
+                    <h4 data-i18n="wiz_temp_ext_title">Chrome Extension</h4>
+                    <p data-i18n="wiz_temp_ext_desc">Injectable scripts, browser icons, and local popups.</p>
+                  </div>
+                  <div class="template-card" data-template="dashboard">
+                    <h4 data-i18n="wiz_temp_dash_title">Interactive Widget</h4>
+                    <p data-i18n="wiz_temp_dash_desc">Charts, interactive SVG dashboards, responsive grids.</p>
+                  </div>
+                  <div class="template-card" data-template="portfolio">
+                    <h4 data-i18n="wiz_temp_port_title">Mobile SPA Tool</h4>
+                    <p data-i18n="wiz_temp_port_desc">Mobile-first UI layouts, storage systems, and cards.</p>
+                  </div>
+                </div>
+              </div>
+              
+              <!-- Step 2: Goal Details -->
+              <div class="step-content" data-step="2">
+                <h3 style="margin-bottom: 12px;" data-i18n="wiz_step2_title">Step 2: Describe Goal & Tech Stack</h3>
+                
+                <div class="form-group">
+                  <label class="form-label" for="wiz-app-name" data-i18n="wiz_label_name">Application Name</label>
+                  <input type="text" class="form-input" id="wiz-app-name" placeholder="e.g. FitTracker" data-i18n="wiz_placeholder_name">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label" for="wiz-desc" data-i18n="wiz_label_desc">Detailed Description</label>
+                  <textarea class="form-textarea" id="wiz-desc" rows="4" placeholder="Describe the application scope, key target audience, and primary functionality..." data-i18n="wiz_placeholder_desc"></textarea>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label" for="wiz-stack" data-i18n="wiz_label_stack">Target Tech Stack Choice</label>
+                  <input type="text" class="form-input" id="wiz-stack" placeholder="e.g. React Vite + Tailwind CSS + Firebase Auth" data-i18n="wiz_placeholder_stack">
+                </div>
+              </div>
+              
+              <!-- Step 3: Features & Model -->
+              <div class="step-content" data-step="3">
+                <h3 style="margin-bottom: 12px;" data-i18n="wiz_step3_title">Step 3: Define Features & Data Schema</h3>
+                
+                <div class="form-group">
+                  <label class="form-label" for="wiz-features" data-i18n="wiz_label_features">Core Features (one per line)</label>
+                  <textarea class="form-textarea" id="wiz-features" rows="5" placeholder="Add habit record checklist&#10;Streak visualizer dashboard&#10;Calendar heat map tracker" data-i18n="wiz_placeholder_features"></textarea>
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label" for="wiz-data-model" data-i18n="wiz_label_schema">Data Schema Skeletons</label>
+                  <input type="text" class="form-input" id="wiz-data-model" placeholder="e.g. habits (id title streak lastUpdate), achievements (id badgeName)" data-i18n="wiz_placeholder_schema">
+                  <span style="font-size: 11px; color: var(--text-muted); display: block; margin-top: 4px;" data-i18n="wiz_schema_hint">Format: collection1 (field1 field2), collection2 (field1)</span>
+                </div>
+              </div>
+              
+              <!-- Step 4: Style Guidelines -->
+              <div class="step-content" data-step="4">
+                <h3 style="margin-bottom: 12px;" data-i18n="wiz_step4_title">Step 4: Design Aesthetics & Rules</h3>
+                
+                <div class="form-group">
+                  <label class="form-label" for="wiz-styling" data-i18n="wiz_label_styling">Design Style System</label>
+                  <input type="text" class="form-input" id="wiz-styling" placeholder="e.g. Cyberpunk Dark Theme, glassmorphism panel headers, violet gradient shadows" data-i18n="wiz_placeholder_styling">
+                </div>
+                
+                <div class="form-group">
+                  <label class="form-label" for="wiz-constraints" data-i18n="wiz_label_constraints">Coding Constraints & Instructions</label>
+                  <textarea class="form-textarea" id="wiz-constraints" rows="5" placeholder="e.g. Avoid external icon kits. Write modular JS files. Require unit test configs." data-i18n="wiz_placeholder_constraints"></textarea>
+                </div>
+              </div>
+              
+              <div class="wizard-actions">
+                <button type="button" class="btn" id="wizard-prev" data-i18n="wiz_btn_back">Back</button>
+                <button type="button" class="btn btn-primary" id="wizard-next" data-i18n="wiz_btn_next">Next</button>
+              </div>
+            </form>
+          </div>
+          
+          <!-- Right: Markdown Live Preview -->
+          <div class="preview-panel">
+            <div class="panel-header">
+              <span class="panel-title">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                <span data-i18n="wiz_preview_title">System Prompt Preview</span>
+              </span>
+              <button class="btn btn-sm btn-primary" id="wizard-copy" style="padding: 6px 12px; font-size: 11px;" data-i18n="wiz_btn_copy">
+                Copy Prompt
+              </button>
+            </div>
+            <textarea class="prompt-textarea" id="prompt-preview-text" readonly></textarea>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ================== ARCHITECTURE VIEW ================== -->
+      <section id="architect-view" class="view-section">
+        <div class="view-header">
+          <h2 data-i18n="arch_title">Architecture Blueprint Builder</h2>
+          <p data-i18n="arch_desc">Design multi-file frameworks and access the chronological prompt sequencing that prevents agent confusion.</p>
+        </div>
+        
+        <div class="architect-layout">
+          <!-- Left Tree Area -->
+          <div class="card" style="display: flex; flex-direction: column; gap: 20px;">
+            <div class="form-group" style="margin-bottom: 0;">
+              <label class="form-label" for="arch-project-select" data-i18n="arch_label_select">Application Blueprint Type</label>
+              <select class="form-select" id="arch-project-select">
+                <option value="saas" data-i18n="arch_opt_saas">Fullstack SaaS Application</option>
+                <option value="extension" data-i18n="arch_opt_extension">Chrome Extension Utility</option>
+                <option value="dashboard" data-i18n="arch_opt_dashboard">Interactive Component Grid</option>
+                <option value="portfolio" data-i18n="arch_opt_portfolio">Mobile-First SPA Tool</option>
+              </select>
+            </div>
+            
+            <div class="form-label" style="margin-bottom: -10px; display: flex; justify-content: space-between; align-items: center;" data-i18n="arch_label_tree">
+              <span>Interactive Architecture Graph / 交互式架构拓扑网</span>
+              <span style="font-size: 11px; color: var(--text-muted);">[Drag nodes to float / 点击节点联动右侧步骤]</span>
+            </div>
+            <div class="canvas-container-relative">
+              <canvas id="arch-node-canvas"></canvas>
+              <div id="node-inspector-hud" class="node-inspector-hud">
+                <h4 id="node-hud-name">system_diagnostics.log</h4>
+                <p id="node-hud-desc">Hover over file/folder nodes in the graphic grid to inspect metadata diagnostics.</p>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Sequence Prompts -->
+          <div class="architect-roadmap">
+            <h3 style="margin-bottom: 8px;" data-i18n="arch_roadmap_title">Sequenced Prompting Strategy</h3>
+            <p style="color: var(--text-secondary); font-size: 14px; margin-bottom: 16px;" data-i18n="arch_roadmap_desc">
+              Paste these prompts one-by-one in new clean chat sessions to build your project step-by-step.
+            </p>
+            <div id="arch-steps-container">
+              <!-- Dynamically rendered sequenced cards -->
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ================== UI SANDBOX VIEW ================== -->
+      <section id="sandbox-view" class="view-section">
+        <div class="view-header">
+          <h2 data-i18n="sand_title">Modern UI Component Sandbox</h2>
+          <p data-i18n="sand_desc">Customize premium glassmorphic/glowing components visually and extract copyable HTML/CSS code blocks.</p>
+        </div>
+        
+        <div class="sandbox-layout">
+          <!-- Left Selection & Customizers -->
+          <div class="sandbox-selectors-pane">
+            <h3 style="font-size: 16px; margin-bottom: 14px; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.05em;" data-i18n="sand_lib_title">Components Library</h3>
+            <div class="component-selector-list" id="sandbox-selectors">
+              <!-- List items generated in JS -->
+            </div>
+            
+            <div class="card" style="padding: 20px;">
+              <h3 style="font-size: 15px; margin-bottom: 18px;" data-i18n="sand_params_title">Styling Parameters</h3>
+              
+              <div class="sandbox-sliders">
+                <!-- Hue Slider -->
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span data-i18n="sand_param_hue">Accent Hue</span>
+                    <span id="val-hue">240</span>
+                  </div>
+                  <input type="range" class="slider-input" id="slider-hue" min="0" max="360" value="240">
+                </div>
+                
+                <!-- Border Radius Slider -->
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span data-i18n="sand_param_radius">Border Radius</span>
+                    <span id="val-radius">16px</span>
+                  </div>
+                  <input type="range" class="slider-input" id="slider-radius" min="0" max="32" value="16">
+                </div>
+                
+                <!-- Padding Slider -->
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span data-i18n="sand_param_padding">Card Padding</span>
+                    <span id="val-padding">24px</span>
+                  </div>
+                  <input type="range" class="slider-input" id="slider-padding" min="12" max="48" value="24">
+                </div>
+                
+                <!-- Blur Slider -->
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span data-i18n="sand_param_blur">Glassmorphism Blur</span>
+                    <span id="val-blur">12px</span>
+                  </div>
+                  <input type="range" class="slider-input" id="slider-blur" min="0" max="30" value="12">
+                </div>
+                
+                <!-- Glow Slider -->
+                <div class="slider-group">
+                  <div class="slider-header">
+                    <span data-i18n="sand_param_glow">Glow strength</span>
+                    <span id="val-glow">0.3</span>
+                  </div>
+                  <input type="range" class="slider-input" id="slider-glow" min="0.05" max="0.9" step="0.05" value="0.3">
+                </div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- Right Frame Previewer -->
+          <div class="sandbox-preview-container">
+            <div class="browser-preview-frame">
+              <div class="browser-header">
+                <span class="browser-dot red"></span>
+                <span class="browser-dot yellow"></span>
+                <span class="browser-dot green"></span>
+                <div class="browser-address">http://localhost:3000/component-preview</div>
+              </div>
+              <iframe id="sandbox-preview-frame" class="sandbox-iframe"></iframe>
+            </div>
+            
+            <div class="card" style="padding: 20px;">
+              <div class="panel-header" style="margin-bottom: 12px;">
+                <div class="sandbox-code-tabs">
+                  <div class="sandbox-code-tab active" id="tab-html" data-i18n="sand_tab_html">HTML Template</div>
+                  <div class="sandbox-code-tab" id="tab-css" data-i18n="sand_tab_css">Compiled CSS Styles</div>
+                </div>
+                <button class="btn btn-sm btn-primary" id="sandbox-copy-code">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+                  <span data-i18n="sand_btn_copy">Copy Code</span>
+                </button>
+              </div>
+              
+              <div class="sandbox-code-container">
+                <pre class="sandbox-code-snippet" id="sandbox-code-content"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ================== VIBE RADAR VIEW ================== -->
+      <section id="radar-view" class="view-section">
+        <div class="view-header" style="display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 16px;">
+          <div>
+            <h2 data-i18n="radar_title">Vibe Coding Social Radar</h2>
+            <p data-i18n="radar_desc">Monitors trending posts, developer screenshots, and discussions from X (Twitter), Reddit, and Hacker News.</p>
+          </div>
+          <div style="display: flex; gap: 12px; align-items: center;">
+            <div style="position: relative;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); color: var(--secondary);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input type="text" id="radar-target-keyword" class="form-input" value="vibe coding" style="width: 180px; font-size: 13px; padding-left: 32px;" placeholder="Target keyword...">
+            </div>
+            <button class="btn btn-primary" id="radar-sync-btn">
+              <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              <span data-i18n="radar_btn_sync">Sync Radar Feed</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Holographic HUD Radar Scanner -->
+        <div class="radar-scanner-hud card" style="margin-bottom: 24px;">
+          <div class="radar-hud-grid">
+            <div class="radar-hud-visual">
+            <canvas id="radar-sonar-canvas" class="radar-hud-canvas"></canvas>
+            </div>
+            <div class="radar-hud-stats">
+              <div class="hud-stat-item">
+                <span class="hud-label" data-i18n="radar_hud_range">SCANNING RANGE</span>
+                <span class="hud-value glowing-text text-glowing" data-i18n="radar_hud_range_val">GLOBAL WEB VIBE</span>
+              </div>
+              <div class="hud-stat-item">
+                <span class="hud-label" data-i18n="radar_hud_targets">TARGETS MONITORED</span>
+                <span class="hud-value" id="hud-targets-count">44 SOURCES</span>
+              </div>
+              <div class="hud-stat-item">
+                <span class="hud-label" data-i18n="radar_hud_status">DECODER STATUS</span>
+                <span class="hud-value cyan-text" id="hud-sync-status" data-i18n="radar_hud_status_val">STANDBY / ACTIVE</span>
+              </div>
+              <div class="hud-stat-item">
+                <span class="hud-label" data-i18n="radar_hud_last_sync">LAST SCAN SEQUENCE</span>
+                <span class="hud-value" id="hud-last-sync-time">JUST NOW</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="radar-controls-wrapper" style="margin-bottom: 24px; display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;">
+          <div class="radar-filter-tabs" style="display: flex; gap: 8px; background: rgba(255,255,255,0.02); border: 1px solid var(--border-color); padding: 4px; border-radius: var(--radius-md);">
+            <div class="radar-filter-tab active" data-filter="all" data-i18n="radar_filter_all" style="padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: var(--transition-smooth);">All Streams</div>
+            <div class="radar-filter-tab" data-filter="twitter" data-i18n="radar_filter_twitter" style="padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: var(--transition-smooth);">Twitter / X</div>
+            <div class="radar-filter-tab" data-filter="hackernews" data-i18n="radar_filter_hn" style="padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: var(--transition-smooth);">Hacker News</div>
+            <div class="radar-filter-tab" data-filter="reddit" data-i18n="radar_filter_reddit" style="padding: 8px 16px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 500; cursor: pointer; color: var(--text-secondary); transition: var(--transition-smooth);">Reddit</div>
+          </div>
+          
+          <div style="position: relative; max-width: 300px; width: 100%;">
+            <input type="text" class="form-input" id="radar-search-input" placeholder="Search keywords or authors..." data-i18n="radar_placeholder_search" style="padding-left: 36px; padding-top: 10px; padding-bottom: 10px;">
+            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-muted);"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+        </div>
+
+        <div class="radar-feed-list-grid" id="radar-feed-list" style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+          <!-- Dynamically populated social cards -->
+        </div>
+      </section>
+
+      <!-- ================== VIBE COACH VIEW ================== -->
+      <section id="coach-view" class="view-section">
+        <div class="view-header">
+          <h2 data-i18n="coach_title">AI Vibe Coach Terminal</h2>
+          <p data-i18n="coach_desc">Ask coding design questions, debug looping errors, and receive prompt optimization advice instantly.</p>
+        </div>
+        
+        <div class="coach-layout">
+          <!-- Header info -->
+          <div class="coach-header">
+            <div class="coach-title">
+              <span class="coach-status-dot"></span>
+              <h3 style="font-size: 15px;" data-i18n="coach_core_title">VibeCoach Expert Core</h3>
+            </div>
+            <span class="badge badge-purple" data-i18n="coach_badge">Gemini Powered</span>
+          </div>
+          
+          <!-- Message history -->
+          <div class="coach-messages" id="coach-messages">
+            <!-- Messages populated by JS -->
+          </div>
+          
+          <!-- Input Area -->
+          <div class="coach-input-area">
+            <input type="text" class="coach-input" id="coach-chat-input" placeholder="Type your coding agent query (e.g. 'How do I stop my agent from infinite editing?')..." data-i18n="coach_placeholder">
+            <button class="btn btn-primary" id="coach-send-btn" style="padding: 14px 22px;">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      
+      <!-- ================== SETTINGS VIEW ================== -->
+      <section id="settings-view" class="view-section">
+        <div class="view-header">
+          <h2 data-i18n="sett_title">Companion Workspace Settings</h2>
+          <p data-i18n="sett_desc">Configure developer profile settings, custom API keys, and color themes.</p>
+        </div>
+        
+        <div class="settings-list">
+          
+          <!-- Card: Language Settings -->
+          <div class="card settings-card">
+            <div class="settings-info">
+              <h4 data-i18n="sett_card_lang_title">Global Language Switch</h4>
+              <p data-i18n="sett_card_lang_desc">Shift dashboard text between English and Simplified Chinese.</p>
+              <div style="margin-top: 14px; max-width: 250px;">
+                <select class="form-select" id="sett-theme-lang">
+                  <option value="en">English (US)</option>
+                  <option value="zh">简体中文 (Chinese)</option>
+                </select>
+              </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="color: var(--secondary); opacity: 0.8; filter: drop-shadow(0 0 10px var(--secondary-glow));"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+
+          <!-- Card: Gemini Integration -->
+          <div class="card settings-card">
+            <div class="settings-info">
+              <h4 data-i18n="sett_card_api_title">Gemini API Key Integration</h4>
+              <p data-i18n="sett_card_api_desc">Link your Gemini Key securely. Key remains client-side inside local storage and is never uploaded.</p>
+              <div style="margin-top: 14px; display: flex; gap: 10px; max-width: 450px;">
+                <input type="password" class="form-input" id="sett-api-key" placeholder="Enter AIzaSy... API key" style="font-family: monospace;">
+                <button class="btn btn-primary btn-sm" id="sett-save-key" data-i18n="sett_btn_save">Save</button>
+                <button class="btn btn-sm" id="sett-clear-key" style="border-color: var(--status-error); color: var(--status-error);" data-i18n="sett_btn_clear">Clear</button>
+              </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary); opacity: 0.8; filter: drop-shadow(0 0 10px var(--primary-glow));"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          </div>
+          
+          <!-- Card: Profile Customization -->
+          <div class="card settings-card">
+            <div class="settings-info">
+              <h4 data-i18n="sett_card_level_title">Developer Persona Level</h4>
+              <p data-i18n="sett_card_level_desc">Tailor prompt recommendations based on your AI agent experience level.</p>
+              <div style="margin-top: 14px; max-width: 250px;">
+                <select class="form-select" id="sett-profile-level">
+                  <option value="viber" data-i18n="sett_opt_viber">Basic Viber (AI handles everything)</option>
+                  <option value="master" selected data-i18n="sett_opt_master">Tech Master (Structured prompting + Git checkpoints)</option>
+                  <option value="architect" data-i18n="sett_opt_architect">Agent Architect (Multi-agent orchestration configs)</option>
+                </select>
+              </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="color: var(--secondary); opacity: 0.8; filter: drop-shadow(0 0 10px var(--secondary-glow));"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          
+          <!-- Card: UI Customization -->
+          <div class="card settings-card">
+            <div class="settings-info">
+              <h4 data-i18n="sett_card_theme_title">VibeStudio Color Accents</h4>
+              <p data-i18n="sett_card_theme_desc">Adjust visual parameters, cyberglow accents, and HSL highlights of this application layout.</p>
+              <div style="margin-top: 14px; max-width: 250px;">
+                <select class="form-select" id="sett-theme-accent">
+                  <option value="indigo" selected data-i18n="sett_opt_indigo">Electric Indigo (Neon Violet / Cyan)</option>
+                  <option value="cyan" data-i18n="sett_opt_cyan">Cyber Cyan (Emerald Green highlights)</option>
+                  <option value="purple" data-i18n="sett_opt_purple">Neon Purple (Violet / Indigo)</option>
+                  <option value="rose" data-i18n="sett_opt_rose">Cyber Rose (Crimson / Violet)</option>
+                </select>
+              </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="color: var(--accent-purple); opacity: 0.8; filter: drop-shadow(0 0 10px var(--accent-purple-glow));"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275Z"/></svg>
+          </div>
+
+          <!-- Card: CRT Scanlines Toggle -->
+          <div class="card settings-card">
+            <div class="settings-info">
+              <h4 data-i18n="sett_card_crt_title">CRT Monitor Overlay & Filter</h4>
+              <p data-i18n="sett_card_crt_desc">Toggle the retro-futuristic CRT scanline filter and analog glass screen curved shading.</p>
+              <div style="margin-top: 14px;">
+                <label class="switch-container" style="display: inline-flex; align-items: center; gap: 8px; cursor: pointer;">
+                  <input type="checkbox" id="sett-crt-toggle" checked style="accent-color: var(--primary);">
+                  <span style="font-size: 13px; color: var(--text-primary); font-family: 'Fira Code', monospace;" id="crt-toggle-text">CRT FILTER: ENABLED</span>
+                </label>
+              </div>
+            </div>
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary); opacity: 0.8; filter: drop-shadow(0 0 10px var(--primary-glow));"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          
+        </div>
+      </section>
+      
+    </main>
+    
+    <!-- --- TOAST NOTIFICATIONS WRAPPER --- -->
+    <div id="toast-container"></div>
+    
+  </div>
+
+  <!-- --- CYBER BOOT DIAGNOSTICS SCREEN --- -->
+  <div id="cyber-boot-screen">
+    <div class="boot-container">
+      <div class="boot-header">SYSTEM INITIALIZATION V2.0</div>
+      <div class="boot-terminal" id="boot-terminal-text"></div>
+      <div class="boot-progress-bar">
+        <div class="boot-progress-fill" id="boot-progress-fill"></div>
+      </div>
+      <button class="boot-skip-btn" id="boot-skip-btn">SKIP INITIALIZATION / 跳过自检</button>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

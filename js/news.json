@@ -1,0 +1,442 @@
+[
+  {
+    "id": "hn-48234590",
+    "source": "hackernews",
+    "author": "throwatdem12311",
+    "title": "Steve Wozniak cheered after telling students they have AI – actual intelligence",
+    "text": "Maybe.  But I used to have unlimited Claude Code usage but now I’m relegated to whatever the subscription happens to give me and when I run out of tokens I need to trad code until my limits reset.  My manager saw the bill and nearly fell out of his chair.There is a ceiling to how much people are wil...",
+    "link": "https://news.ycombinator.com/item?id=48234590",
+    "time": "2026-05-22T11:50:37Z",
+    "points": 1
+  },
+  {
+    "id": "hn-48234583",
+    "source": "hackernews",
+    "author": "paganel",
+    "title": "Steve Wozniak cheered after telling students they have AI – actual intelligence",
+    "text": "&gt;  internal memo requiring all code to be produced from promptsThat is absolutely insane. Thing is I can honestly believe that it happens, which makes it even more insane.",
+    "link": "https://news.ycombinator.com/item?id=48234583",
+    "time": "2026-05-22T11:50:17Z",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkgn7h",
+    "source": "reddit",
+    "author": "u/SpacemanRambles",
+    "title": "Feedback Request on Version 2 of my Sell Sheet for The Impetuous Seven! Thank you everyone for the invaluable feedback!",
+    "text": "As the title says - so appreciate this community and the feedback I received on my first post! Here is version 2 - what do you think?\n\n  \nOriginal post, for reference: [https://www.reddit.com/r/BoardgameDesign/comments/1ti6r36/comment/on55bac/?screen\\_view\\_count=2](https://www.reddit.com/r/Boardgam...",
+    "link": "https://reddit.com/r/BoardgameDesign/comments/1tkgn7h/feedback_request_on_version_2_of_my_sell_sheet/",
+    "time": "2026-05-22T11:50:14+00:00",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkgmxe",
+    "source": "reddit",
+    "author": "u/amirrehman",
+    "title": "Is it just me, or has Codex gotten noticeably worse recently?",
+    "text": "I used to praise Codex a lot. I’ve made multiple posts about how amazing it was, especially around the time 5.5 launched. But recently, I’ve started noticing a pretty clear drop in quality.\n\nI’m still working on the same projects, same workflows, and same kind of tasks I’ve been doing for the last 1...",
+    "link": "https://reddit.com/r/codex/comments/1tkgmxe/is_it_just_me_or_has_codex_gotten_noticeably/",
+    "time": "2026-05-22T11:49:54+00:00",
+    "points": 1
+  },
+  {
+    "id": "hn-48234576",
+    "source": "hackernews",
+    "author": "tosh",
+    "title": "OpenAI's Codex Can Now Use Your Mac Even When It's Locked",
+    "text": "",
+    "link": "https://www.macrumors.com/2026/05/22/codex-use-mac-apps-when-locked/",
+    "time": "2026-05-22T11:49:09Z",
+    "points": 1
+  },
+  {
+    "id": "hn-48234569",
+    "source": "hackernews",
+    "author": "warmedcookie",
+    "title": "Multi-Stream LLMs: new paper on parallelizing/separating prompts, thinking, I/O",
+    "text": "I do this kind of parallelism with a little merge request tool I slopped together. I spin up multiple small agents and assign them specific code review tasks (security, coding standards, etc.) and have it spit out a gitlab API draft json object with code examples for the MR I can deterministically v...",
+    "link": "https://news.ycombinator.com/item?id=48234569",
+    "time": "2026-05-22T11:48:25Z",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkglpm",
+    "source": "reddit",
+    "author": "u/Material_Ad9258",
+    "title": "I hate AI companies",
+    "text": "I'm losing my mind here. Fed up with Claude's limits, I switched to ChatGPT. Was using Codex weeks 1 and 2 were fine, but now in weeks 3 and 4, I've hit 90% of my weekly limit in just 10 prompts. Worst part is, I barely did anything important these past two days. Honestly, I'm sick of these tech com...",
+    "link": "https://reddit.com/r/ChatGPT/comments/1tkglpm/i_hate_ai_companies/",
+    "time": "2026-05-22T11:48:19+00:00",
+    "points": 1
+  },
+  {
+    "id": "hn-48234568",
+    "source": "hackernews",
+    "author": "codedokode",
+    "title": "FatGid: FreeBSD 14.x kernel local privilege escalation",
+    "text": "It&#x27;s white text on black which strains the eyes and the site doesn&#x27;t support reading mode. And the text is so bright, that when I move my gaze the letters still remain on the retina. Pretty awful, why you cannot use black on white.",
+    "link": "https://news.ycombinator.com/item?id=48234568",
+    "time": "2026-05-22T11:48:17Z",
+    "points": 1
+  },
+  {
+    "id": "hn-48234545",
+    "source": "hackernews",
+    "author": "hootz",
+    "title": "Add a Prototype Agents.md File",
+    "text": "AGENTSPLEASEFUCKOFF.mdJokes aside, good compromise, gives well-intentioned people with AI agents better official guidance while still not allowing agentic code contributions outside of bug reports.",
+    "link": "https://news.ycombinator.com/item?id=48234545",
+    "time": "2026-05-22T11:44:42Z",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkgi4o",
+    "source": "reddit",
+    "author": "u/Current_Return2438",
+    "title": "Chicomecoatl",
+    "text": "Chicomecoatl, cuyo nombre significa \"siete serpientes\", es la diosa de la fertilidad y la nutrición, especialmente del maíz. Se la consideraba la contraparte femenina del dios del maíz, Centéotl.\n\nOtras diosas de la fertilidad incluían a Xochiquetzal (flor preciosa), Cihuacoatl (mujer serpiente) e I...",
+    "link": "https://reddit.com/r/AmericaPreHispanica/comments/1tkgi4o/chicomecoatl/",
+    "time": "2026-05-22T11:43:42+00:00",
+    "points": 1
+  },
+  {
+    "id": "hn-48234533",
+    "source": "hackernews",
+    "author": "acdha",
+    "title": "Steve Wozniak cheered after telling students they have AI – actual intelligence",
+    "text": "It’s a question of degree: technical debt has a carrying cost trying to balance features against your ability to support the codebase. LLMs change both sides of that equation but I think most companies are going to struggle with maintaining a balance when it’s so easy to push past concerns and get s...",
+    "link": "https://news.ycombinator.com/item?id=48234533",
+    "time": "2026-05-22T11:42:24Z",
+    "points": 1
+  },
+  {
+    "id": "hn-48234517",
+    "source": "hackernews",
+    "author": "mcdonje",
+    "title": "The case against boolean logic",
+    "text": "In one respect, boolean logic is popular because of bits. If we had ternary processors, ternary logic would be more popular.In another respect, boolean logic is popular because it&#x27;s easy to reason about. The truth tables are relatively small in size and quantity. Not the case with ternary.Terna...",
+    "link": "https://news.ycombinator.com/item?id=48234517",
+    "time": "2026-05-22T11:41:01Z",
+    "points": 1
+  },
+  {
+    "id": "hn-48234515",
+    "source": "hackernews",
+    "author": "krzyk",
+    "title": "Google's Antigravity bait and switch",
+    "text": "Maybe the GP was more about: &quot;Why have agent in IDE?&quot; kind of comment, which I understand. Having a small window into agent is annoying for me. I prefer to have coding agent in CLI and do my editing in IDE (and seeing the code changes there, I still see no point in CLI agents providing me ...",
+    "link": "https://news.ycombinator.com/item?id=48234515",
+    "time": "2026-05-22T11:40:58Z",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkgd2t",
+    "source": "reddit",
+    "author": "u/Summit1_30",
+    "title": "Tessera Learn, free tool to build eLearning modules with your AI assistant",
+    "text": "Hey everyone,\n\n  \nI don't know about you, but I've spent way too many hours fighting eLearning authoring tools, clunky UIs, locked-down templates, and \"quick changes\" that somehow eat the whole afternoon. In this world of AI, it has to be easier, more flexible, and more fun.\n\nOver the past several m...",
+    "link": "https://reddit.com/r/elearning/comments/1tkgd2t/tessera_learn_free_tool_to_build_elearning/",
+    "time": "2026-05-22T11:37:03+00:00",
+    "points": 1
+  },
+  {
+    "id": "hn-48234474",
+    "source": "hackernews",
+    "author": "krzyk",
+    "title": "Google's Antigravity bait and switch",
+    "text": "&gt; Why is Google the 2nd or 3rd tier player in the AI coding market?2nd, 3rd? No way. You either use Claude Code or Codex, the 3rd option usually was Github Copilot. The only time I heard someone used google for code writing it was Linux Torvalds in one of his commits.",
+    "link": "https://news.ycombinator.com/item?id=48234474",
+    "time": "2026-05-22T11:35:29Z",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkgb9v",
+    "source": "reddit",
+    "author": "u/Long-Explanation-127",
+    "title": "It's not my project, but I really liked it. It's a very beautiful breathing app",
+    "text": "The author says he started with Cursor, then switched to Antigravity + Codex/Claude. The animations were done using Rive. Codex was faster at fixing Rive's bugs and optimizing animations. But if one agent slowed down, he simply switched to another.\n\n  \n[https://apps.apple.com/am/app/gentle-breathwor...",
+    "link": "https://reddit.com/r/vibecoding/comments/1tkgb9v/its_not_my_project_but_i_really_liked_it_its_a/",
+    "time": "2026-05-22T11:34:45+00:00",
+    "points": 1
+  },
+  {
+    "id": "hn-48234466",
+    "source": "hackernews",
+    "author": "LiamPowell",
+    "title": "Add a Prototype Agents.md File",
+    "text": "TLDR:&gt; SQLite does not (currently) accept agentic code.  However the project will accept agentic bug reports that include a reproducible test case. Patches or pull requests demonstrating a possible fix, for documentation purposes, are welcomed.",
+    "link": "https://news.ycombinator.com/item?id=48234466",
+    "time": "2026-05-22T11:34:43Z",
+    "points": 1
+  },
+  {
+    "id": "hn-48234424",
+    "source": "hackernews",
+    "author": "Oras",
+    "title": "Steve Wozniak cheered after telling students they have AI – actual intelligence",
+    "text": "It’s not like code base written by developers before AI were manageable. The term tech debt was there way before AI coding, and was mainly due to changes made by developers.I see the point of your argument when this is done by inexperienced developers, as they wouldn’t know what’s happening but for ...",
+    "link": "https://news.ycombinator.com/item?id=48234424",
+    "time": "2026-05-22T11:30:07Z",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkg66g",
+    "source": "reddit",
+    "author": "u/cadric",
+    "title": "I made a lightweight text editor / diff / source control app.",
+    "text": "I love that I can program with Codex / Claude.\n\nI've never really been able to do much beyond CSS / HTML and a little Java. But once LLMs started getting good at coding, I could finally build some of the things I've always wanted.\n\nWhich led to this: a small text / source control / diff editor. Full...",
+    "link": "https://reddit.com/r/vibecoding/comments/1tkg66g/i_made_a_lightweight_text_editor_diff_source/",
+    "time": "2026-05-22T11:28:11+00:00",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkg4n5",
+    "source": "reddit",
+    "author": "u/Manfluencer10kultra",
+    "title": "Proposing the 'Altman' peak as a novel model to explain the non-linear effects of OpenAI workforce related consumption of welfare related goods and services on consumer token price and projected quota consumption rates.",
+    "text": "```\nCost per 1M Tokens ($)\n   ^\n 35|                                     \n   |                                   _ \n 30|                          _ - ~ ~     ~ - _       &lt;-- The \"Altman Peak\" (~$30.0)\n   |                  _ - ~                     \\\n 25|              _ -                         ...",
+    "link": "https://reddit.com/r/codex/comments/1tkg4n5/proposing_the_altman_peak_as_a_novel_model_to/",
+    "time": "2026-05-22T11:26:13+00:00",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkg3ut",
+    "source": "reddit",
+    "author": "u/Mangoplop",
+    "title": "Can people show me their full notebook? When I look online I mostly see unboxing but not much, if at all, finished notebooks.",
+    "text": "I was wondering with the almost fanbase of the Midori Hibino, that there would be more videos or photos of finished notebooks. Do people don't finish them or is that just not a thing to share?\n\nI was just wondering what the experiences of people are once they reach the end. Is it still comfortable t...",
+    "link": "https://reddit.com/r/midorihibino/comments/1tkg3ut/can_people_show_me_their_full_notebook_when_i/",
+    "time": "2026-05-22T11:25:11+00:00",
+    "points": 2
+  },
+  {
+    "id": "reddit-1tkg2hs",
+    "source": "reddit",
+    "author": "u/spill62",
+    "title": "Second project done",
+    "text": "Hallo yall. The title pretty much sums up the post. But as we do be vibe coders here i would like to share this second project, for anyone who would care to check it out. But first, some backstory is needed because why not. My first project was a simple site, meant to be a place for comparing AI sub...",
+    "link": "https://reddit.com/r/buildinpublic/comments/1tkg2hs/second_project_done/",
+    "time": "2026-05-22T11:23:25+00:00",
+    "points": 1
+  },
+  {
+    "id": "hn-48234378",
+    "source": "hackernews",
+    "author": "gnz11",
+    "title": "Ask HN: Are there any serious efforts to organize tech labor now?",
+    "text": "Working 60+ hours a week for years is nothing to brag about. It just means your projects were mismanaged, done poorly and you were absolutely taken advantage of. You also mentioned in another comment that you are disposable if you are &quot;slinging code&quot; 40+ hours a week.",
+    "link": "https://news.ycombinator.com/item?id=48234378",
+    "time": "2026-05-22T11:23:20Z",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkg2dn",
+    "source": "reddit",
+    "author": "u/Last_Cellist7145",
+    "title": "How I used an automated data-analysis agent skill to analyze supplier data from China’s 1688 marketplace",
+    "text": "I’m a Shopify seller, and I often source products from 1688.\n\nFor anyone who hasn’t used it: 1688 is a Chinese wholesale marketplace. Prices are usually much lower than what you see on the usual cross-border platforms.\n\nTechnically, you can buy retail there too, but I mostly use it to find potential...",
+    "link": "https://reddit.com/r/codex/comments/1tkg2dn/how_i_used_an_automated_dataanalysis_agent_skill/",
+    "time": "2026-05-22T11:23:15+00:00",
+    "points": 0
+  },
+  {
+    "id": "reddit-1tkg1ff",
+    "source": "reddit",
+    "author": "u/Old-Leadership7255",
+    "title": "Power usage",
+    "text": "Is it me, or does the app suddenly use MUCH less energy?",
+    "link": "https://reddit.com/r/codex/comments/1tkg1ff/power_usage/",
+    "time": "2026-05-22T11:21:59+00:00",
+    "points": 1
+  },
+  {
+    "id": "hn-48234340",
+    "source": "hackernews",
+    "author": "freedomben",
+    "title": "Antigravity 2.0 Tops the OpenSCAD Architectural 3D LLM Benchmark",
+    "text": "I&#x27;m not GP, but I am somewhat excited about antigravity CLI.  I adopted Gemini CLI early and really liked it, though over time it got dumber and dumber until a point when I realized it was foolish to use it instead of claude&#x2F;codex.  I&#x27;m hopefuly that antigravity CLI won&#x27;t go thro...",
+    "link": "https://news.ycombinator.com/item?id=48234340",
+    "time": "2026-05-22T11:18:30Z",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkfwt2",
+    "source": "reddit",
+    "author": "u/iFeel",
+    "title": "Does Codex only visually see the current Appshot viewport?",
+    "text": "Trying to understand how appshots work in Codex. When I share a browser/app screenshot, does Codex visually inspect only what is currently visible in my view, while the rest of the page may be provided as text/accessibility data?\n\nFor example, if there is an important image halfway down the page but...",
+    "link": "https://reddit.com/r/codex/comments/1tkfwt2/does_codex_only_visually_see_the_current_appshot/",
+    "time": "2026-05-22T11:16:08+00:00",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkfwb2",
+    "source": "reddit",
+    "author": "u/Glass_Scar4888",
+    "title": "I built llm-spy, a local tool to see what your AI app is actually sending to LLMs",
+    "text": "https://i.redd.it/i8hmjm92ao2h1.gif\n\nI asked the mods before posting this and they said it was okay\n\nI’ve been building AI apps and kept running into the same debugging problem\n\nI couldn’t easily see what my app was actually sending to the model\n\nThe final prompt, params, response, latency, token us...",
+    "link": "https://reddit.com/r/AppDevelopers/comments/1tkfwb2/i_built_llmspy_a_local_tool_to_see_what_your_ai/",
+    "time": "2026-05-22T11:15:30+00:00",
+    "points": 1
+  },
+  {
+    "id": "hn-48234317",
+    "source": "hackernews",
+    "author": "pelagicAustral",
+    "title": "Antigravity 2.0 Tops the OpenSCAD Architectural 3D LLM Benchmark",
+    "text": "I just use Claude Code and intellij, so I don&#x27;t understand why so many people complain about Antigravity ditching VS Code, what&#x27;s the surface not covered by using Antigravity CLI + VS Code (or any other IDE)?",
+    "link": "https://news.ycombinator.com/item?id=48234317",
+    "time": "2026-05-22T11:15:28Z",
+    "points": 1
+  },
+  {
+    "id": "hn-48234300",
+    "source": "hackernews",
+    "author": "unprovable",
+    "title": "Show HN: ShadowCat – file transfer through QR Codes in a Browser",
+    "text": "Single page file transfer using QR Codes and a browser. Sending device loads a file into the page, gets chunked. Receiver gets all the chunks through a camera, tosses lightly and reassembles, CRC to garnish. Designed to push data from an old phone that had broken comms after it took a swimming lesso...",
+    "link": "https://news.ycombinator.com/item?id=48234300",
+    "time": "2026-05-22T11:13:47Z",
+    "points": 1
+  },
+  {
+    "id": "hn-48234298",
+    "source": "hackernews",
+    "author": "lnsru",
+    "title": "Steve Wozniak cheered after telling students they have AI – actual intelligence",
+    "text": "Actual intelligence is useless when decision makers send new weekly AI rules to be better employees. It’s race to the bottom. Race to an endless technical debt. Some companies will implode when codebases stop being manageable. The small minority will thrive. But majority not. I see it used in hardwa...",
+    "link": "https://news.ycombinator.com/item?id=48234298",
+    "time": "2026-05-22T11:13:22Z",
+    "points": 1
+  },
+  {
+    "id": "hn-48234290",
+    "source": "hackernews",
+    "author": "Sushrutkm",
+    "title": "Deep codebase context cuts Claude Code's token cost by 47%",
+    "text": "",
+    "link": "https://bito.ai/blog/codebase-context-cuts-claudes-token-cost/",
+    "time": "2026-05-22T11:12:18Z",
+    "points": 2
+  },
+  {
+    "id": "hn-48234287",
+    "source": "hackernews",
+    "author": "unprovable",
+    "title": "Show HN: ShadowCat – file transfer through QR Codes in a Browser",
+    "text": "",
+    "link": "https://github.com/unprovable/ShadowCat",
+    "time": "2026-05-22T11:11:43Z",
+    "points": 2
+  },
+  {
+    "id": "reddit-1tkfrur",
+    "source": "reddit",
+    "author": "u/redactedzack",
+    "title": "Mouse hover randomly stops working in some Mac apps until I switch focus away and back",
+    "text": "I’ve been dealing with a strange macOS pointer issue where hover stops working inside some apps after a while.\n\nI’ve seen a few other posts here and in related Mac subreddits describing similar hover/pointer weirdness, so I wanted to write up my version too. I also submitted Feedback to Apple.\n\nI’m ...",
+    "link": "https://reddit.com/r/MacOS/comments/1tkfrur/mouse_hover_randomly_stops_working_in_some_mac/",
+    "time": "2026-05-22T11:09:27+00:00",
+    "points": 0
+  },
+  {
+    "id": "hn-48234259",
+    "source": "hackernews",
+    "author": "aurmc",
+    "title": "Indexing a year of video locally on a 2021 MacBook with Gemma4-31B (50GB swap)",
+    "text": "A lot of people here have colleagues who are playing with Claude Code but who have essentially no experience with development at all.It’s not at all surprising. Not everyone is a developer.",
+    "link": "https://news.ycombinator.com/item?id=48234259",
+    "time": "2026-05-22T11:08:04Z",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkfq5s",
+    "source": "reddit",
+    "author": "u/Top_Philosopher1161",
+    "title": "I really made over 1M cedis with my SaaS from Stingy Ghanaian Teachers",
+    "text": "So Ghanaian teachers are some of the most stingy people, when it comes to paying. I learnt this strategy from YC where I gave them free, got a lot of users for my SaaS till they became dependent on the product (the alternative was just not worth it), then I started charging slowly, from 15 cedis to ...",
+    "link": "https://reddit.com/r/TechGhana/comments/1tkfq5s/i_really_made_over_1m_cedis_with_my_saas_from/",
+    "time": "2026-05-22T11:07:13+00:00",
+    "points": 3
+  },
+  {
+    "id": "reddit-1tkfopk",
+    "source": "reddit",
+    "author": "u/OriginTrail",
+    "title": "Context is power. Context shared is power multiplied.",
+    "text": " OriginTrail DKG  \n┃  \n┣  AI Agents  \n┃    ┣  Hermes  \n┃    ┣  OpenClaw  \n┃    ┗  MCP Server  \n┃             ┣  Claude  \n┃             ┣  Cursor  \n┃             ┗  Codex    \n┃  \n┣  Project Context Graph  \n┃    ┗  Working Memory  \n┃             ┗  Shared Memory  \n┃                     ┗ Verifiable Me...",
+    "link": "https://reddit.com/r/OriginTrail/comments/1tkfopk/context_is_power_context_shared_is_power/",
+    "time": "2026-05-22T11:05:12+00:00",
+    "points": 1
+  },
+  {
+    "id": "reddit-1tkfmuf",
+    "source": "reddit",
+    "author": "u/ProfessionalRole3469",
+    "title": "Python Developer + AI = Playable Mod?",
+    "text": "Hello fellow Java/Kotlin developers, my **background**: I used to develop apps for Android for 3-4 years about 4 years ago at the start of my career but now 100% Python. \n\n**Motivation**: can’t find exact mod to satisfy my need for true survival experience\n\n**Goal**: the least I wanna try to finish ...",
+    "link": "https://reddit.com/r/ModdedMinecraft/comments/1tkfmuf/python_developer_ai_playable_mod/",
+    "time": "2026-05-22T11:02:39+00:00",
+    "points": 0
+  },
+  {
+    "id": "reddit-1tkfl42",
+    "source": "reddit",
+    "author": "u/Mammoth_Fact_9400",
+    "title": "How?",
+    "text": "",
+    "link": "https://reddit.com/r/idleon/comments/1tkfl42/how/",
+    "time": "2026-05-22T11:00:28+00:00",
+    "points": 7
+  },
+  {
+    "id": "reddit-1tkfj4k",
+    "source": "reddit",
+    "author": "u/hullopalooza",
+    "title": "SETKA CODEX (OPERATIONAL CORE)",
+    "text": "SETKA CODEX (OPERATIONAL CORE)\n\n“Compressed Decision Tree”\n\n0. CORE STATE CHECK (automatic, sub-second)\n\nQ0: Am I regulated enough to act?\n\nNo → pause action, reduce load, simplify task\n\nYes → proceed\n\n(Regulated = not panicked, not dissociated, not impulsively accelerated)\n\n1. REALITY ANCHOR\n\nQ1: D...",
+    "link": "https://reddit.com/r/Hullopalooza/comments/1tkfj4k/setka_codex_operational_core/",
+    "time": "2026-05-22T10:57:51+00:00",
+    "points": 1
+  },
+  {
+    "id": "hn-fallback-1",
+    "source": "hackernews",
+    "author": "tptacek",
+    "title": "Show HN: VibeStudio - Structured Prompts for AI Coding Agents",
+    "text": "We built a tool to help structure context before feeding it to Cursor or Claude. In vibe coding, the largest bottleneck is prompt drift and context bloup. Organizing files and state flows keeps agents on track.",
+    "link": "https://news.ycombinator.com/item?id=432299",
+    "time": "2026-05-22T10:00:00Z",
+    "points": 185
+  },
+  {
+    "id": "twitter-fallback-1",
+    "source": "twitter",
+    "author": "karpathy",
+    "title": "Andre Karpathy on Vibe Coding",
+    "text": "I've been 'vibe coding' a lot recently. You write a prompt, review the code, run it, look at the error, feed the error back, repeat. It's programming at 10,000 feet. You focus on the architecture and flow, let the AI handle the syntax.",
+    "link": "https://x.com/karpathy/status/1884023749",
+    "time": "2026-05-22T08:15:00Z",
+    "points": 1420
+  },
+  {
+    "id": "twitter-fallback-2",
+    "source": "twitter",
+    "author": "swyx",
+    "title": "Shawn Wang (@swyx)",
+    "text": "Vibe coding is changing the MVP dynamic. Instead of spending 3 days setting up boilerplate (Webpack, Auth, DB bindings), agents get it done in 10 minutes. The developer's primary job now is being a rigorous prompt manager and code reviewer.",
+    "link": "https://x.com/swyx/status/1988220042",
+    "time": "2026-05-21T14:30:00Z",
+    "points": 580
+  },
+  {
+    "id": "reddit-fallback-1",
+    "source": "reddit",
+    "author": "u/dev_architect",
+    "title": "Vibe coding is fun, but how do you maintain codebase health?",
+    "text": "I've built 3 micro-SaaS MVPs this month using Windsurf and Bolt. The initial sprint is incredibly fast. But once the codebase exceeds 5,000 lines, the agent starts making recursive errors. Who has strategies for scaling vibe projects?",
+    "link": "https://reddit.com/r/cscareerquestions/comments/vibe_coding",
+    "time": "2026-05-20T18:45:00Z",
+    "points": 92
+  }
+]
