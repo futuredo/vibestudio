@@ -1,3 +1,5 @@
+[简体中文](README.zh-CN.md) · [Live Demo](https://futuredo.github.io/vibestudio/)
+
 # ⚡️ VibeStudio
 
 > *Programming at 10,000 feet. You write a prompt, review the architecture, and let the AI handle the syntax.*

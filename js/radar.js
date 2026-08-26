@@ -515,6 +515,10 @@ export class RadarView {
       const targetKeywordInput = document.getElementById('radar-target-keyword');
       const keyword = targetKeywordInput ? targetKeywordInput.value.trim() : 'vibe coding';
 
+      if (window.location.hostname.endsWith('github.io')) {
+        throw new Error('GitHub Pages static demo uses the bundled news snapshot.');
+      }
+
       const syncResponse = await fetch('/api/sync', { 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
